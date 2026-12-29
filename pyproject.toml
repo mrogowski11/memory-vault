@@ -1,0 +1,37 @@
+[project]
+name = "work-memory-runtime"
+version = "0.1.0"
+description = "Scoped Obsidian-compatible memory recall and capture runtime for OpenCode"
+requires-python = ">=3.12"
+dependencies = [
+    "markdown-it-py==4.2.0",
+    "pyyaml==6.0.3",
+]
+
+[build-system]
+requires = ["uv_build==0.13.7"]
+build-backend = "uv_build"
+
+[dependency-groups]
+dev = ["pytest==9.2.0", "ruff==0.17.3", "ty==0.0.97"]
+
+[tool.uv.build-backend]
+module-root = "."
+module-name = "work_memory_runtime"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+target-version = "py312"
+include = ["work_memory_runtime/**/*.py", "tests/**/*.py", "pyproject.toml"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]
+
+[tool.ty.environment]
+python-version = "3.12"
+root = ["."]
+
+[tool.ty.src]
+include = ["work_memory_runtime", "tests"]

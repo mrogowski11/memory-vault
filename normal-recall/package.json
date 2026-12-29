@@ -1,0 +1,8 @@
+{
+  "name": "work-memory-normal-recall",
+  "type": "module",
+  "exports": {
+    ".": "./index.js",
+    "./tui": "./tui.js"
+  }
+}

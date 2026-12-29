@@ -1,0 +1,13 @@
+[Unit]
+Description=Work memory capture for ordinary OpenCode
+
+[Service]
+Type=simple
+EnvironmentFile=%h/.config/opencode-work-memory/capture-service.env
+ExecStart=/usr/bin/env ${WORK_MEMORY_PYTHON} -I -B -m work_memory_runtime.normal_capture serve
+Restart=on-failure
+RestartSec=5s
+UMask=0077
+
+[Install]
+WantedBy=default.target
