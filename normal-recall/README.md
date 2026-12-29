@@ -2,7 +2,7 @@
 
 This plugin adds work memory to ordinary OpenCode. It uses the same installation, settings, accounts, and MCP servers as your other sessions. Recall needs only its private scope approval. Capture needs a separate operator approval and a running capture owner. The existing launcher remains available, including for profiles that require a standalone work marker.
 
-See `../deployment/Operator-Runbook.md` for dedicated launcher controls and release rollback steps.
+See `../README.md` for automated setup via `uv run memory-vault`, and `../deployment/Operator-Runbook.md` for dedicated launcher controls and release rollback steps.
 
 ## Install and remove
 
@@ -60,7 +60,7 @@ Use the existing approved ledger to preserve accepted jobs. The existing launche
 
 ### Start at login
 
-Set `auto_resume` to `true` after approving the selected `registry_capture.project`. The systemd user service waits for the configured ordinary OpenCode daemon and revalidates capture after daemon restarts and Warsaw midnight. It never starts or replaces OpenCode. An older ledger already marked paused needs one explicit resume, since older releases did not distinguish shutdown from a manual pause.
+Set `auto_resume` to `true` after approving the selected `registry_capture.project`. The systemd user service waits for the configured ordinary OpenCode daemon and revalidates capture after daemon restarts and midnight in the configured timezone. It never starts or replaces OpenCode. An older ledger already marked paused needs one explicit resume, since older releases did not distinguish shutdown from a manual pause.
 
 After deployment approval, install `deployment/work-memory-capture.service` in `~/.config/systemd/user/`. In the private mode-600 file `~/.config/opencode-work-memory/capture-service.env`, set `WORK_MEMORY_PYTHON` to the same absolute interpreter path as `python` in `normal-recall.json`. Stop any manually running capture owner, then enable the unit:
 
@@ -90,7 +90,7 @@ To confirm the current policy and resume manually, run these from an approved ca
 
 `pause-all`, `health`, `pending`, and `retry --job JOB_ID` use the same command prefix. `status`, `off`, and `on` require `--session SESSION_ID`. Stopping the owner pauses capture and leaves OpenCode running. Accepted jobs stay available for explicit retry under their current grant. OpenCode can deliver its normal linked-worker completion notice to the chat; retry does not run analysis again.
 
-Without `auto_resume`, `serve` follows the shared OpenCode service for the current Warsaw day and waits up to 60 seconds for a replacement daemon. Each reattachment starts paused. With `auto_resume`, the owner keeps waiting and switches the daily destination at Warsaw midnight. Chats under continuous observation keep their capture choice. A changed registration or listener on the same process cannot reattach under the old binding. Missing approval, routing overrides, and unverified application policy block capture. If the approval revision changes, confirm the policy and resume explicitly.
+Without `auto_resume`, `serve` follows the shared OpenCode service for the current local day and waits up to 60 seconds for a replacement daemon. Each reattachment starts paused. With `auto_resume`, the owner keeps waiting and switches the daily destination at midnight in the configured timezone. Chats under continuous observation keep their capture choice. A changed registration or listener on the same process cannot reattach under the old binding. Missing approval, routing overrides, and unverified application policy block capture. If the approval revision changes, confirm the policy and resume explicitly.
 
 Use `serve --no-follow-service` for a single attachment.
 
@@ -127,7 +127,7 @@ To approve automatic review and palette capture controls in the local Full TUI, 
 }
 ```
 
-Restart the capture owner to recognize the approval, then open a fresh chat in the approved capture checkout. The digest can display while capture is paused. A focused local Full TUI using the current OpenCode executable can prepare the scoped digest through the private Unix socket. The owner records delivery only after the renderer verifies the complete terminal write. It suppresses an unchanged digest for the current Warsaw date. A too-small or unverified terminal, SSH, and terminal multiplexers may prevent delivery; `/memory-review` remains available. The digest does not make a model call or write work notes. This feature creates no new scope or capture grant.
+Restart the capture owner to recognize the approval, then open a fresh chat in the approved capture checkout. The digest can display while capture is paused. A focused local Full TUI using the current OpenCode executable can prepare the scoped digest through the private Unix socket. The owner records delivery only after the renderer verifies the complete terminal write. It suppresses an unchanged digest for the current local date. A too-small or unverified terminal, SSH, and terminal multiplexers may prevent delivery; `/memory-review` remains available. The digest does not make a model call or write work notes. This feature creates no new scope or capture grant.
 
 ## Capture compatibility
 
